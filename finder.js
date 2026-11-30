@@ -26,9 +26,9 @@ function score(d,q){var name=norm(d.n),k=norm(d.k+' '+d.n),w=k.split(' ');
  if(name===q)return 100; if(name.indexOf(q)===0)return 90;
  for(var i=0;i<w.length;i++){if(w[i]===q)return 85; if(w[i].indexOf(q)===0)return 70}
  if(k.indexOf(q)>-1)return 50; if(q.length>3&&q.slice(-1)==='s')return score(d,q.slice(0,-1))-5; return 0}
-function render(box,raw){var list=box.querySelector('.pf-results'),q=norm(raw);
+function render(box,raw){var list=box.querySelector('.pf-results'),q=norm(raw),site=box.classList.contains('pf-in-overlay');
  if(q.length<2){list.innerHTML='';list.hidden=true;return}
- var r=D.map(function(d){return[score(d,q),d,0]}).concat(P.map(function(d){return[score(d,q)-3,d,1]})).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,6);
+ var r=D.map(function(d){return[score(d,q),d,0]}).concat(site?P.map(function(d){return[score(d,q)-3,d,1]}):[]).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,6);
  list.hidden=false;
  if(!r.length){list.innerHTML='<li class="pf-none">Not in our guides yet. <a href="mailto:lightenyourloadinfo@proton.me?subject='+encodeURIComponent('Produce finder request: '+raw.trim())+'">Ask us to look into it →</a></li>';return}
  list.innerHTML=r.map(function(x){var d=x[1];
