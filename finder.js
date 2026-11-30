@@ -60,5 +60,5 @@ function mkBtn(cls){var b=document.createElement('button');b.type='button';b.cla
 var nl=document.querySelector('.lyl-nav .nav-links');
 if(nl){var li=document.createElement('li');li.className='pf-nav-li';li.appendChild(mkBtn('pf-nav-btn'));nl.appendChild(li)}
 var banner=document.querySelector('.page-header')||document.querySelector('.hero');
-if(banner){banner.appendChild(mkBtn('pf-mbtn'));banner.classList.add('has-pf-mbtn')}
+if(banner&&!hero){banner.appendChild(mkBtn('pf-mbtn'));banner.classList.add('has-pf-mbtn')}
 })();
