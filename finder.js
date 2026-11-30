@@ -31,7 +31,7 @@ document.querySelectorAll('.pf').forEach(wire);
 var hero=document.getElementById('pf-home');
 var ov=document.createElement('div');ov.className='pf-overlay';ov.hidden=true;
 ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Produce finder');
-ov.innerHTML='<div class="pf-sheet"><div class="pf pf-in-overlay" role="search"><label for="pf-ov">What\u2019s in your shop today?</label><div class="pf-field">'+ICON+'<input id="pf-ov" type="search" autocomplete="off" placeholder="Try \u201cgrapes\u201d"></div><ul class="pf-results" hidden></ul></div><button class="pf-close" type="button" aria-label="Close produce finder">×</button></div>';
+ov.innerHTML='<div class="pf-sheet"><div class="pf pf-in-overlay" role="search"><label for="pf-ov">Search our site</label><div class="pf-field">'+ICON+'<input id="pf-ov" type="search" autocomplete="off" placeholder="Try \u201cgrapes\u201d"></div><ul class="pf-results" hidden></ul></div><button class="pf-close" type="button" aria-label="Close produce finder">×</button></div>';
 document.body.appendChild(ov);wire(ov.querySelector('.pf'));
 var ovIn=ov.querySelector('input'),last=null;
 function openF(e){if(hero){hero.scrollIntoView({behavior:'smooth',block:'center'});hero.focus({preventScroll:true});return}
