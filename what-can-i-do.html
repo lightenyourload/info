@@ -252,6 +252,17 @@ sup.ref a:hover{color:var(--ink);text-decoration:underline}
 .wash-ph{float:right;width:200px;height:200px;margin:0 0 12px 24px;border:2px dashed var(--rule);border-radius:4px;display:flex;align-items:center;justify-content:center;text-align:center;font:12px/1.4 'DM Mono',monospace;color:var(--muted);padding:10px;background:#faf9f6}
 .wash-ph-wide{float:none;width:auto;height:320px;margin:32px 48px 0}
 @media(max-width:700px){.wash-ph{float:none;width:100%;height:120px;margin:0 0 14px}.wash-ph-wide{margin:24px 16px 0;height:220px}}
+.wcid-guide .info-box p a{color:var(--accent);text-underline-offset:2px}
+.wcid-guide .info-box p+p{margin-top:12px}
+.wcid-jump{display:flex;flex-wrap:wrap;gap:8px;margin:28px 48px 0}
+.wcid-jump a{font-size:13px;font-weight:600;text-decoration:none;color:var(--accent);background:#fff;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:4px;padding:7px 12px}
+.wcid-jump a:hover{background:#f4f2ec}
+.wcid-guide{scroll-margin-top:64px}
+.wcid-cta{margin:20px 48px 0;display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.wcid-btn{display:inline-block;background:var(--dirty);color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:13px 20px;border-radius:4px}
+.wcid-btn:hover{filter:brightness(1.1)}
+.wcid-link{color:var(--dirty);font-weight:600;font-size:14px;text-underline-offset:3px}
+@media(max-width:700px){.wcid-jump{margin:22px 16px 0}.wcid-cta{margin:18px 16px 0}}
 .wcid-guide:last-of-type{border-bottom:none}
 .wcid-head{margin:40px 48px 0;display:flex;align-items:center;gap:12px}
 .wcid-head h2{font-family:'Playfair Display',serif;font-size:30px;line-height:1.2;margin:0;color:var(--ink)}
@@ -289,13 +300,116 @@ sup.ref a:hover{color:var(--ink);text-decoration:underline}
   <div class="page-header wcid-header">
     <div class="kicker">Lighten Your Load<span class="kicker-sep"> · </span><span class="kicker-part">What can I do</span></div>
     <h1>What can I do?</h1>
-    <p class="desc">How to wash your fruit and veg, and what washing can’t do.</p>
+    <p class="desc">Washing helps a little. Growing, choosing and speaking up help a lot more. Here’s where to start.</p>
   </div>
 
 
+  <nav class="wcid-jump" aria-label="On this page">
+    <a href="#grow" style="--accent:var(--clean)">Grow your own</a>
+    <a href="#farmer" style="--accent:#8a6d3b">Know your farmer</a>
+    <a href="#speak-up" style="--accent:var(--tread)">Speak up</a>
+    <a href="#chip-in" style="--accent:var(--dirty)">Chip in</a>
+    <a href="#how-to-wash" style="--accent:var(--ink)">Wash what you buy</a>
+  </nav>
+
+  <section class="wcid-guide" id="grow" style="--accent:var(--clean)">
+    <div class="wcid-head"><h2>Grow your own</h2></div>
+    <p class="wcid-intro">Nothing beats knowing exactly what went on your food, because you put it there. You don’t need a farm. A sunny windowsill, a balcony or a corner of the yard will do.</p>
+
+  <div class="info-box" style="--accent:var(--clean)">
+    <h4>Start with the Dirty Dozen</h4>
+    <img class="wash-img" src="tip-raised-bed.webp" alt="Illustration of leafy greens growing in a raised garden bed" width="480" height="480" loading="lazy">
+    <ul class="wash-steps">
+      <li><strong>Leafy greens.</strong> Spinach, lettuce, kale and silverbeet are among the easiest things to grow in a pot or a patch, and some of the hardest to clean of residues. Pick a few outer leaves at a time and they keep coming.</li>
+      <li><strong>Asian greens.</strong> Bok choy and choy sum are quick growers, and happy in a pot.</li>
+      <li><strong>Strawberries.</strong> They thrive in pots, hanging baskets and old half-barrels, and they spread by runners, so a few plants soon become a patch.</li>
+      <li><strong>Capsicum and celery.</strong> Slower, but worth it in a sunny spot with plenty of water.</li>
+    </ul>
+  </div>
+
+  <div class="info-box caution" style="--accent:var(--dirty)">
+    <h4>Check your soil first</h4>
+    <p>Gardens near busy roads and around older homes can carry lead from old paint and past traffic. Macquarie University’s VegeSafe program found more than a third of the soil it tested across thousands of Australian homes had unsafe levels of lead <span class="cite">(Macquarie University, 2021)</span>. <a href="https://www.mq.edu.au/research/research-centres-groups-and-facilities/groups/vegesafe" target="_blank" rel="noopener">VegeSafe</a> tests garden soil for a small fee, or you can skip the question and grow in pots or raised beds filled with fresh mix.</p>
+  </div>
+
+  <div class="info-box" style="--accent:var(--clean)">
+    <h4>No room? Share one</h4>
+    <ul class="wash-steps">
+      <li><strong>Community gardens.</strong> Your council can usually point you to one, and the gardeners there are generous with advice.</li>
+      <li><strong>Crop swaps.</strong> Trade your glut of zucchini for someone else’s lemons. Look for one near you, or start one.</li>
+    </ul>
+  </div>
+  </section>
+
+  <section class="wcid-guide" id="farmer" style="--accent:#8a6d3b">
+    <div class="wcid-head"><h2>Know your farmer</h2></div>
+    <p class="wcid-intro">At a farmers’ market, the person who grew it is usually standing right there. That’s a conversation no supermarket can offer.</p>
+
+  <div class="info-box" style="--accent:#8a6d3b">
+    <h4>Ask the grower</h4>
+    <div class="wash-ph" aria-hidden="true">IMAGE<br>market stall</div>
+    <ul class="wash-steps">
+      <li><strong>“Do you spray?”</strong> A grower who’s proud of the answer will be happy to give it.</li>
+      <li><strong>“What with, and when?”</strong> A spray weeks before harvest is a different story from one a few days before.</li>
+      <li><strong>“Are you certified organic?”</strong> If not, ask why. Certification costs money, and some small growers farm with few or no sprays but can’t justify the fee.</li>
+    </ul>
+    <p class="wash-note">Find a market near you in the <a href="https://farmersmarkets.org.au/find-a-market/" target="_blank" rel="noopener">Australian Farmers’ Markets Association directory</a>.</p>
+  </div>
+
+  <div class="info-box" style="--accent:#8a6d3b">
+    <h4>Read the label, not the packaging</h4>
+    <p>In Australia, the word “organic” isn’t legally protected. Businesses don’t have to meet the domestic standard to label and sell produce as organic <span class="cite">(Australian Competition and Consumer Commission [ACCC], n.d.)</span>, and there’s no mandatory certification for organic produce sold here <span class="cite">(Department of Agriculture, Fisheries and Forestry, n.d.)</span>.</p>
+    <p>So look for a certification logo, like the Australian Certified Organic “Bud” or NASAA Certified Organic. It means a certifier has checked. Words like “natural” and “chemical free” on their own mean nothing of the sort <span class="cite">(Better Health Channel, n.d.-b)</span>.</p>
+  </div>
+  </section>
+
+  <section class="wcid-guide" id="speak-up" style="--accent:var(--tread)">
+    <div class="wcid-head"><h2>Speak up</h2></div>
+    <p class="wcid-intro">Australia has no government program that tests fresh produce for pesticides and shares the results with shoppers. That’s a policy choice, and policy changes when enough people ask. Here’s who to ask, from your street to Canberra.</p>
+
+  <div class="info-box" style="--accent:var(--tread)">
+    <h4>What to ask for</h4>
+    <ul class="wash-steps">
+      <li><strong>Regular, public testing</strong> of fresh produce for pesticide residues, with the results published.</li>
+      <li><strong>A mandatory national standard</strong> for the word “organic”.</li>
+    </ul>
+  </div>
+
+  <div class="info-box" style="--accent:var(--tread)">
+    <h4>Local: your council</h4>
+    <ul class="wash-steps">
+      <li><strong>Ask what’s sprayed</strong> in parks, playgrounds, footpaths and community gardens, and whether they’d trial alternatives.</li>
+      <li><strong>Back your farmers’ market and community garden</strong> when they come up at council, in submissions or at meetings.</li>
+    </ul>
+  </div>
+
+  <div class="info-box" style="--accent:var(--tread)">
+    <h4>State: your state MP</h4>
+    <ul class="wash-steps">
+      <li><strong>Write to your state MP.</strong> A short message in your own words goes a long way.</li>
+      <li><strong>Sign or start a petition.</strong> In NSW, an ePetition with 500 signatures gets a written response from the Minister, and one with 20,000 is debated in Parliament <span class="cite">(Parliament of New South Wales, n.d.)</span>. Other states have their own petition systems.</li>
+    </ul>
+  </div>
+
+  <div class="info-box" style="--accent:var(--tread)">
+    <h4>Federal: your MP and Senators</h4>
+    <ul class="wash-steps">
+      <li><strong>Find your representatives</strong> on the <a href="https://www.aph.gov.au/Senators_and_Members" target="_blank" rel="noopener">Parliament of Australia website</a>, and write to them.</li>
+      <li><strong>Sign or start an e-petition</strong> to the House of Representatives. Once approved, an e-petition collects signatures for four weeks <span class="cite">(Parliament of Australia, n.d.)</span>.</li>
+      <li><strong>Have your say on chemical reviews.</strong> The Australian Pesticides and Veterinary Medicines Authority (APVMA) invites written submissions from anyone when it reviews a chemical. When it proposed suspending dimethoate on berries in 2025, it received just 22 <span class="cite">(APVMA, 2025)</span>. Every one counts. You can <a href="https://www.apvma.gov.au/news-and-publications/public-consultations" target="_blank" rel="noopener">sign up to hear about new consultations</a>.</li>
+    </ul>
+  </div>
+  </section>
+
+  <section class="wcid-guide" id="chip-in" style="--accent:var(--dirty)">
+    <div class="wcid-head"><h2>Chip in for testing</h2></div>
+    <p class="wcid-intro">In 2026, Pesticide Action Australia paid for its own lab tests on supermarket produce, because no one was publishing results for shoppers. They’re now raising funds to do it again for the Residue Report 2027, and we’re backing it with a monthly donation. The more they raise, the more they can test.</p>
+    <p class="wcid-cta"><a class="wcid-btn" href="https://www.givenow.com.au/residuereport27" target="_blank" rel="noopener">Donate to the Residue Report 2027 →</a> <a class="wcid-link" href="https://pesticideaction.org.au/residuereport26/" target="_blank" rel="noopener">Read the 2026 report</a></p>
+  </section>
+
   <section class="wcid-guide" id="how-to-wash" style="--accent:var(--ink)">
-    <div class="wcid-head"><h2>How to wash your fruit and veg</h2></div>
-    <p class="wcid-intro">Washing won’t turn a sprayed strawberry organic, but it’s free, it takes a minute, and it shifts more than you’d think. A 2026 review of nearly 50 studies found a plain rinse removes around a third of surface residues on average, and a soak in bicarbonate of soda or vinegar about half <span class="cite">(de Montagnac et al., 2026)</span>.</p>
+    <div class="wcid-head"><h2>Wash what you buy</h2></div>
+    <p class="wcid-intro">Washing is the last line, not the first. It won’t turn a sprayed strawberry organic, but it’s free, it takes a minute, and it shifts more than you’d think. A 2026 review of nearly 50 studies found a plain rinse removes around a third of surface residues on average, and a soak in bicarbonate of soda or vinegar about half <span class="cite">(de Montagnac et al., 2026)</span>.</p>
 
   <div class="info-box" style="--accent:var(--ink)">
     <h4>The everyday rinse</h4>
@@ -306,7 +420,7 @@ sup.ref a:hover{color:var(--ink);text-decoration:underline}
       <li><strong>Hands first.</strong> Then rub each piece under cool running water for at least 20 seconds.</li>
       <li><strong>Scrub anything firm.</strong> Potatoes, carrots, apples, cucumbers, pumpkin. A clean veg brush does the job.</li>
       <li><strong>Skip the soap.</strong> Detergent isn’t made to be eaten, and food safety authorities advise against it. Water is enough for an everyday wash.</li>
-      <li><strong>Wash organic too.</strong> Organic means fewer synthetic sprays, not no soil or bugs <span class="cite">(Better Health Channel, n.d.)</span>.</li>
+      <li><strong>Wash organic too.</strong> Organic means fewer synthetic sprays, not no soil or bugs <span class="cite">(Better Health Channel, n.d.-a)</span>.</li>
     </ul>
   </div>
 
@@ -329,7 +443,7 @@ sup.ref a:hover{color:var(--ink);text-decoration:underline}
     <img class="wash-img" src="wash-fruit-citrus.webp" alt="Hands rinsing an orange over a bowl of citrus fruit in water" width="480" height="480" loading="lazy">
     <ul class="wash-steps">
       <li><strong>Berries.</strong> Wash only what you’re about to eat. A colander sitting in a bowl makes the soak and lift easy.</li>
-      <li><strong>Citrus.</strong> If a recipe calls for zest, scrub the skin well first, or use organic. Australian packers often add fungicide to the wax coating to stop mould in storage <span class="cite">(Australian Pesticides and Veterinary Medicines Authority [APVMA], n.d.; Cunningham et al., 2007)</span>.</li>
+      <li><strong>Citrus.</strong> If a recipe calls for zest, scrub the skin well first, or use organic. Australian packers often add fungicide to the wax coating to stop mould in storage <span class="cite">(APVMA, n.d.; Cunningham et al., 2007)</span>.</li>
       <li><strong>Firm fruit (eg. apples, pears).</strong> Scrub under running water with a clean brush.</li>
       <li><strong>Grapes.</strong> Keep them on the stem, soak in a colander, then lift and rinse. Pick them off as you eat them.</li>
       <li><strong>Rockmelon.</strong> Scrub the rind before you cut it. The knife can carry whatever’s on the skin into the flesh <span class="cite">(Commonwealth Scientific and Industrial Research Organisation [CSIRO], 2018)</span>.</li>
@@ -357,26 +471,26 @@ sup.ref a:hover{color:var(--ink);text-decoration:underline}
     <p>Some get in before the plant’s even grown. Pesticide Action Australia gives the example of lettuce: imidacloprid can be applied as a drench to the seedlings, so residues can end up in the leaves even if the grown plant is never sprayed <span class="cite">(Pesticide Action Australia, 2026)</span>. Their FAQ, <a href="https://pesticideaction.org.au/2026/10/06/washingfruitandveg/" target="_blank" rel="noopener">Can I wash pesticides off fruit and vegetables?</a>, explains the three ways pesticides get into produce, and which ones washing can and can’t touch.</p>
   </div>
 
-  <div class="info-box tip">
-    <img class="tip-img" src="tip-raised-bed.webp" alt="Illustration of leafy greens growing in a raised garden bed" width="480" height="480" loading="lazy">
-    <div class="tip-body">
-    <h4>Tip</h4>
-    <p><strong>Grow your own greens.</strong> Spinach, lettuce, kale and silverbeet are among the easiest things to grow in a pot or a patch, and they're some of the hardest to clean of residues. A few pots of greens takes a big item off the Dirty Dozen.</p>
-    </div>
-  </div>
   </section>
 
 
   <section class="wcid-refs" aria-labelledby="refs-title">
     <h2 id="refs-title">References</h2>
     <ul class="apa">
+      <li>Australian Competition and Consumer Commission. (n.d.). <em>Organic claims</em>. <a href="https://www.accc.gov.au/consumers/advertising-and-promotions/organic-claims">https://www.accc.gov.au/consumers/advertising-and-promotions/organic-claims</a></li>
+      <li>Australian Pesticides and Veterinary Medicines Authority. (2025). <em>Proposed suspension of dimethoate products</em> [Public consultation]. <a href="https://www.apvma.gov.au/node/355492">https://www.apvma.gov.au/node/355492</a></li>
       <li>Australian Pesticides and Veterinary Medicines Authority. (n.d.). <em>Deccozil EC fungicide</em> [Product label]. <a href="https://elabels.apvma.gov.au/50077ELBL.pdf">https://elabels.apvma.gov.au/50077ELBL.pdf</a></li>
-      <li>Better Health Channel. (n.d.). <em>Food, pesticides and other chemicals</em>. Victorian Government. <a href="https://www.betterhealth.vic.gov.au/health/HealthyLiving/food-pesticides-and-other-chemicals">https://www.betterhealth.vic.gov.au/health/HealthyLiving/food-pesticides-and-other-chemicals</a></li>
+      <li>Better Health Channel. (n.d.-a). <em>Food, pesticides and other chemicals</em>. Victorian Government. <a href="https://www.betterhealth.vic.gov.au/health/HealthyLiving/food-pesticides-and-other-chemicals">https://www.betterhealth.vic.gov.au/health/HealthyLiving/food-pesticides-and-other-chemicals</a></li>
+      <li>Better Health Channel. (n.d.-b). <em>Organic food</em>. Victorian Government. <a href="https://www.betterhealth.vic.gov.au/health/HealthyLiving/Organic-food">https://www.betterhealth.vic.gov.au/health/HealthyLiving/Organic-food</a></li>
       <li>Commonwealth Scientific and Industrial Research Organisation. (2018, March). <em>Listeria in rockmelons: What you need to know</em>. <a href="https://www.csiro.au/en/news/All/Articles/2018/March/listeria-in-rockmelons-what-you-need-to-know">https://www.csiro.au/en/news/All/Articles/2018/March/listeria-in-rockmelons-what-you-need-to-know</a></li>
       <li>Cunningham, N. M., Steciuk, K. A., &amp; Taverner, P. D. (2007). <em>The effect of postharvest applications of imazalil in wax on decay and sporulation caused by Penicillium digitatum on late picked navel oranges</em> [Conference abstract]. Australasian Postharvest Conference, Terrigal, NSW, Australia. <a href="https://www.phtnet.org/research/download/pdf/md188.pdf">https://www.phtnet.org/research/download/pdf/md188.pdf</a></li>
       <li>de Montagnac, D., Subramaniam, V., Naidenko, O. V., &amp; Temkin, A. M. (2026). Reducing pesticide residues on produce: A scoping review of household produce washing methods. <em>Frontiers in Environmental Health</em>, <em>5</em>, Article 1768399. <a href="https://doi.org/10.3389/fenvh.2026.1768399">https://doi.org/10.3389/fenvh.2026.1768399</a></li>
+      <li>Department of Agriculture, Fisheries and Forestry. (n.d.). <em>Organic and biodynamic</em>. Australian Government. <a href="https://www.agriculture.gov.au/agriculture-land/farm-food-drought/food/organic-biodynamic">https://www.agriculture.gov.au/agriculture-land/farm-food-drought/food/organic-biodynamic</a></li>
       <li>Keikotlhaile, B. M., Spanoghe, P., &amp; Steurbaut, W. (2010). Effects of food processing on pesticide residues in fruits and vegetables: A meta-analysis approach. <em>Food and Chemical Toxicology, 48</em>(1), 1–6. <a href="https://doi.org/10.1016/j.fct.2009.10.031">https://doi.org/10.1016/j.fct.2009.10.031</a></li>
+      <li>Macquarie University. (2021, May). <em>One-third of backyard soil unsafe to grow vegies</em>. The Lighthouse. <a href="https://lighthouse.mq.edu.au/article/may-2021/vegesafe">https://lighthouse.mq.edu.au/article/may-2021/vegesafe</a></li>
       <li>NSW Food Authority. (2023). <em>Fresh cut fruit and vegetables</em> [Fact sheet]. NSW Government. <a href="https://www.foodauthority.nsw.gov.au/media/1316">https://www.foodauthority.nsw.gov.au/media/1316</a></li>
+      <li>Parliament of Australia. (n.d.). <em>Petition rules</em>. House of Representatives. <a href="https://www.aph.gov.au/Parliamentary_Business/Petitions/House_of_Representatives_Petitions/Petition_Rules">https://www.aph.gov.au/Parliamentary_Business/Petitions/House_of_Representatives_Petitions/Petition_Rules</a></li>
+      <li>Parliament of New South Wales. (n.d.). <em>About petitions</em>. Legislative Assembly. <a href="https://www.parliament.nsw.gov.au/la/petitions/Pages/About-petitions.aspx">https://www.parliament.nsw.gov.au/la/petitions/Pages/About-petitions.aspx</a></li>
       <li>Pesticide Action Australia. (2026, October 6). <em>FAQ: Can I wash pesticides off fruit and vegetables?</em> <a href="https://pesticideaction.org.au/2026/10/06/washingfruitandveg/">https://pesticideaction.org.au/2026/10/06/washingfruitandveg/</a></li>
       <li>Yang, T., Doherty, J., Zhao, B., Kinchla, A. J., Clark, J. M., &amp; He, L. (2017). Effectiveness of commercial and homemade washing agents in removing pesticide residues on and in apples. <em>Journal of Agricultural and Food Chemistry, 65</em>(44), 9744–9752. <a href="https://doi.org/10.1021/acs.jafc.7b03118">https://doi.org/10.1021/acs.jafc.7b03118</a></li>
     </ul>
