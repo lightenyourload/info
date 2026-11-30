@@ -30,7 +30,10 @@ function render(box,raw){var list=box.querySelector('.pf-results'),q=norm(raw),s
  if(q.length<2){list.innerHTML='';list.hidden=true;return}
  var r=D.map(function(d){return[score(d,q),d,0]}).concat(site?P.map(function(d){return[score(d,q)-3,d,1]}):[]).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,6);
  list.hidden=false;
- if(!r.length){list.innerHTML='<li class="pf-none">Not in our guides yet. <a href="mailto:lightenyourloadinfo@proton.me?subject='+encodeURIComponent('Produce finder request: '+raw.trim())+'">Ask us to look into it →</a></li>';return}
+ if(!r.length){var pm=!site&&P.some(function(d){return score(d,q)>0});
+  var ss='<li class="pf-none pf-site">Looking for something else? <button type="button" class="pf-site-btn" data-q="'+raw.replace(/"/g,'&quot;')+'">'+ICON+' Try our site search</button></li>';
+  var ask='<li class="pf-none">Not in our guides yet. <a href="mailto:lightenyourloadinfo@proton.me?subject='+encodeURIComponent('Produce finder request: '+raw.trim())+'">Ask us to look into it →</a></li>';
+  list.innerHTML=site?ask:(pm?ss:ask+ss);return}
  list.innerHTML=r.map(function(x){var d=x[1];
   if(x[2]){return '<li><a class="pf-hit pf-page" style="--c:'+d.c+';--clt:#f3f1ec" href="'+d.u+'"><span class="pf-ico">'+DOC+'</span><span class="pf-txt"><span class="pf-name">'+d.n+'</span><span class="pf-line">'+d.l+'</span></span><span class="pf-go" aria-hidden="true">→</span></a></li>'}
   var g=G[d.g],line=g.name+(d.g==='dd'&&d.r?' · #'+d.r:'')+' · '+(d.g==='tc'?d.b:g.act);
@@ -40,6 +43,7 @@ function wire(box){var inp=box.querySelector('input'),i=0;
  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=box.querySelector('.pf-hit');if(a){e.preventDefault();location.href=a.href}}});
  setInterval(function(){if(!inp.value&&document.activeElement!==inp){i=(i+1)%EX.length;inp.placeholder='Try \u201c'+EX[i]+'\u201d'}},2600)}
 document.querySelectorAll('.pf').forEach(wire);
+document.addEventListener('click',function(e){var b=e.target.closest('.pf-site-btn');if(b){openF(b.getAttribute('data-q'))}});
 
 /* Nav magnifier + overlay */
 var hero=document.getElementById('pf-home');
@@ -48,14 +52,13 @@ ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttr
 ov.innerHTML='<div class="pf-sheet"><div class="pf pf-in-overlay" role="search"><label for="pf-ov">Search our site</label><div class="pf-field">'+ICON+'<input id="pf-ov" type="search" autocomplete="off" placeholder="Try \u201cgrapes\u201d"></div><ul class="pf-results" hidden></ul></div><button class="pf-close" type="button" aria-label="Close produce finder">×</button></div>';
 document.body.appendChild(ov);wire(ov.querySelector('.pf'));
 var ovIn=ov.querySelector('input'),last=null;
-function openF(e){if(hero){hero.scrollIntoView({behavior:'smooth',block:'center'});hero.focus({preventScroll:true});return}
- last=document.activeElement;ov.hidden=false;document.body.classList.add('pf-locked');setTimeout(function(){ovIn.focus()},30)}
+function openF(q){last=document.activeElement;ov.hidden=false;document.body.classList.add('pf-locked');if(typeof q==='string'){ovIn.value=q;render(ov.querySelector('.pf'),q)}setTimeout(function(){ovIn.focus()},30)}
 function closeF(){ov.hidden=true;document.body.classList.remove('pf-locked');if(last)last.focus()}
 ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.pf-close'))closeF()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)closeF()});
-function mkBtn(cls){var b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-label','Find produce');b.innerHTML=ICON;b.addEventListener('click',openF);return b}
+function mkBtn(cls){var b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-label','Search our site');b.innerHTML=ICON;b.addEventListener('click',function(){openF()});return b}
 var nl=document.querySelector('.lyl-nav .nav-links');
 if(nl){var li=document.createElement('li');li.className='pf-nav-li';li.appendChild(mkBtn('pf-nav-btn'));nl.appendChild(li)}
 var banner=document.querySelector('.page-header')||document.querySelector('.hero');
-if(banner&&!hero){banner.appendChild(mkBtn('pf-mbtn'));banner.classList.add('has-pf-mbtn')}
+if(banner){banner.appendChild(mkBtn('pf-mbtn'));banner.classList.add('has-pf-mbtn')}
 })();
