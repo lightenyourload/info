@@ -1,0 +1,48 @@
+/* Produce finder */
+.pf{position:relative;max-width:520px;margin:0 0 18px}
+.pf label{display:block;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold,#9fcf94);margin-bottom:8px}
+.pf-field{position:relative}
+.pf-field svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:#1a1a1a;opacity:.55;pointer-events:none}
+.pf input{width:100%;box-sizing:border-box;font:500 17px/1.2 'DM Sans',system-ui,sans-serif;padding:17px 18px 17px 48px;border-radius:6px;border:2px solid transparent;background:#fbfaf7;color:#1a1a1a;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.pf input:focus{outline:none;border-color:var(--gold,#9fcf94)}
+.pf input::placeholder{color:#8a877f}
+.pf-results{list-style:none;margin:8px 0 0;padding:6px;background:#fbfaf7;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.3);position:absolute;left:0;right:0;z-index:20}
+.pf-results li+li{border-top:1px solid #ebe8e1}
+.pf-hit{display:flex;align-items:center;gap:12px;padding:10px;text-decoration:none;color:#1a1a1a;border-left:4px solid var(--c);border-radius:3px}
+.pf-hit:hover,.pf-hit:focus{background:var(--clt)}
+.pf-dd{--c:var(--dirty,#b5341a);--clt:var(--dirty-lt,#fdf1ee)}
+.pf-tc{--c:var(--tread,#5a3d9a);--clt:var(--tread-lt,#f5f2fd)}
+.pf-fyb{--c:var(--clean,#2d6a4f);--clt:var(--clean-lt,#eef7f2)}
+.pf-hit img{width:40px;height:40px;flex:none}
+.pf-txt{display:flex;flex-direction:column;gap:2px;flex:1}
+.pf-name{font-weight:700;font-size:15px}
+.pf-line{font-size:13px;color:var(--c);font-weight:600}
+.pf-go{color:#8a877f}
+.pf-none{padding:12px 14px;font-size:14px;color:#555}
+.pf-none a{color:var(--clean,#2d6a4f)}
+.hero-actions.pf-links .btn{padding:9px 16px;font-size:13px}
+.pf input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+
+/* Nav magnifier (desktop: last item in the nav) */
+.pf-nav-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;margin-left:4px;border:0;border-radius:4px;background:transparent;color:#b5b5ae;cursor:pointer}
+.pf-nav-btn svg,.pf-mbtn svg{width:18px;height:18px}
+.pf-nav-btn:hover,.pf-nav-btn:focus-visible{color:#fff;background:rgba(255,255,255,.08)}
+.pf-mbtn{display:none}
+@media (max-width:767px){
+ .pf-mbtn{display:flex;align-items:center;justify-content:center;position:absolute;top:18px;right:68px;z-index:5;width:44px;height:44px;padding:0;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.38);border-radius:6px;cursor:pointer}
+ .has-pf-mbtn .kicker,.has-pf-mbtn .hero-kicker{padding-right:112px}
+}
+/* Overlay */
+.pf-overlay{position:fixed;inset:0;z-index:1000;background:rgba(15,15,13,.72);display:flex;justify-content:center;align-items:flex-start;padding:72px 16px 16px}
+.pf-overlay[hidden]{display:none}
+.pf-sheet{position:relative;width:100%;max-width:560px;background:#1e1e1b;border:1px solid #2c2c28;border-radius:8px;padding:22px 22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.pf-in-overlay{max-width:none;margin:0}
+.pf-in-overlay .pf-results{position:static}
+.pf-close{position:absolute;top:10px;right:12px;width:32px;height:32px;border:0;background:transparent;color:#b5b5ae;font-size:24px;line-height:1;cursor:pointer;border-radius:4px}
+.pf-close:hover{color:#fff;background:rgba(255,255,255,.08)}
+body.pf-locked{overflow:hidden}
+/* Produce card target highlight (guide pages) */
+.produce-item{scroll-margin-top:72px}
+.produce-item:target{animation:pf-flash 2.4s ease-out}
+@keyframes pf-flash{0%,35%{background:#fff4c2;box-shadow:0 0 0 3px #f2d36b}100%{background:transparent;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.produce-item:target{animation:none;background:#fff4c2}}

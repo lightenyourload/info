@@ -991,6 +991,7 @@ footer {
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="finder.css">
 </head>
 <body>
 
@@ -1017,7 +1018,15 @@ footer {
     <div class="hero-kicker">Free Australian food safety guides · lightenyourload.info</div>
     <h1><em><span class="hero-lead">We’re often told,</span> “Australian food is the cleanest and safest in the world.”</em>Is that really true?</h1>
     <p class="hero-sub">We went looking for the evidence. Here's what we found.</p>
-    <div class="hero-actions">
+    <div class="pf" role="search">
+      <label for="pf-home">What’s in your shop today?</label>
+      <div class="pf-field">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="pf-home" type="search" autocomplete="off" placeholder="Try “grapes”">
+      </div>
+      <ul class="pf-results" hidden></ul>
+    </div>
+    <div class="hero-actions pf-links">
       <a href="#guides" class="btn btn-primary">Browse the guides</a>
       <a href="what-can-i-do.html" class="btn btn-ghost">What can I do?</a>
     </div>
@@ -1444,5 +1453,6 @@ tip.style.left=Math.max(8,Math.min(b.left-f.left+b.width/2-130,f.width-268))+'px
 fig.querySelectorAll('.drop-row').forEach(function(r){r.addEventListener('mouseenter',function(){show(r)});r.addEventListener('focus',function(){show(r)});
 r.addEventListener('mouseleave',function(){tip.hidden=true});r.addEventListener('blur',function(){tip.hidden=true});});})();
 </script>
+<script src="finder.js" defer></script>
 </body>
 </html>
