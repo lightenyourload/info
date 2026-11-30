@@ -222,6 +222,19 @@ body{font-family:'DM Sans',sans-serif;background:#d4e8d0;padding:0;margin:0}
   .info-box h4{font-size:22px}
 }
 @media screen and (max-width:640px){.kicker-sep{display:none}.kicker-part{display:block;margin-top:2px}}
+
+/* Section headers: numbered coloured bands so the five sections read clearly */
+.page{counter-reset:wcid}
+.wcid-guide{counter-increment:wcid;border-bottom:0;padding-bottom:40px}
+.wcid-guide .wcid-head{margin:48px 48px 0;padding:22px 26px;background:var(--accent);border-radius:4px;gap:16px}
+.wcid-guide .wcid-head::before{content:counter(wcid);flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.7);color:#fff;font:700 20px/1 'DM Sans',sans-serif}
+.wcid-guide .wcid-head h2{font-size:38px;color:#fff;line-height:1.1}
+.wcid-guide .wcid-intro{margin-top:22px}
+.wcid-guide .info-box h4{font-size:21px}
+@media (max-width:640px){.wcid-guide .wcid-head{margin:36px 16px 0;padding:16px 18px;gap:12px}.wcid-guide .wcid-head h2{font-size:28px}.wcid-guide .wcid-head::before{width:36px;height:36px;font-size:17px}.wcid-guide .info-box h4{font-size:19px}}
+.wcid-jump{counter-reset:jump}
+.wcid-jump a{counter-increment:jump}
+.wcid-jump a::before{content:counter(jump) "  ";opacity:.7}
 </style>
 <link rel="stylesheet" href="download.css">
 <link rel="stylesheet" href="signup.css">
