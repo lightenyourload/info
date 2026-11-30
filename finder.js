@@ -8,6 +8,19 @@ tc:{name:"Tread Carefully",url:"tread-carefully.html",cls:"pf-tc",act:""},
 fyb:{name:"Fill Your Basket",url:"fill-your-basket.html",cls:"pf-fyb",act:"Fewest residues detected"}};
 var EX=["grapes","avocado","spinach","garlic","strawberries","tomatoes"];
 var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+var P=[
+{n:"Grow your own",u:"what-can-i-do.html#grow",l:"What can I do · Grow your own",c:"var(--clean,#2d6a4f)",k:"grow garden gardening grow your own pots raised bed soil lead vegesafe community garden crop swap swap seedlings backyard"},
+{n:"Know your farmer",u:"what-can-i-do.html#farmer",l:"What can I do · Know your farmer",c:"#8a6d3b",k:"farmer farmers market markets local grower organic certified certification label labels bud demeter ofc organic food chain natural chemical free"},
+{n:"Speak up",u:"what-can-i-do.html#speak-up",l:"What can I do · Speak up",c:"var(--tread,#5a3d9a)",k:"speak up petition petitions mp member parliament senator senators council councils write letter email apvma submission submissions consultation spraymap spray map spraying advocacy campaign change"},
+{n:"Chip in for testing",u:"what-can-i-do.html#chip-in",l:"What can I do · Chip in",c:"var(--dirty,#b5341a)",k:"chip in donate donation donations support fund funding residue report testing tests pesticide action australia paa"},
+{n:"Wash what you buy",u:"what-can-i-do.html#how-to-wash",l:"What can I do · Washing",c:"var(--ink,#1a1a1a)",k:"wash washing rinse rinsing soak soaking bicarb bicarbonate baking soda vinegar clean cleaning scrub peel peeling"},
+{n:"The Dirty Dozen AU",u:"dirty-dozen.html",l:"Guide · Buy organic if you can",c:"var(--dirty,#b5341a)",k:"dirty dozen guide list highest residues buy organic download pdf"},
+{n:"Tread Carefully",u:"tread-carefully.html",l:"Guide · Wash, peel or buy local",c:"var(--tread,#5a3d9a)",k:"tread carefully guide list download pdf"},
+{n:"Fill Your Basket",u:"fill-your-basket.html",l:"Guide · Fewest residues detected",c:"var(--clean,#2d6a4f)",k:"fill your basket guide clean fifteen cleanest lowest residues download pdf"},
+{n:"Sources",u:"resources.html",l:"Bibliography · How we work",c:"#1a5a7a",k:"sources source bibliography references reference studies research data evidence how we work methodology"},
+{n:"Privacy",u:"privacy.html",l:"How we handle your data",c:"#555",k:"privacy data email unsubscribe cookies analytics"}
+];
+var DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>';
 function norm(s){return s.toLowerCase().replace(/&/g,' ').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim()}
 function score(d,q){var name=norm(d.n),k=norm(d.k+' '+d.n),w=k.split(' ');
  if(name===q)return 100; if(name.indexOf(q)===0)return 90;
@@ -15,11 +28,12 @@ function score(d,q){var name=norm(d.n),k=norm(d.k+' '+d.n),w=k.split(' ');
  if(k.indexOf(q)>-1)return 50; if(q.length>3&&q.slice(-1)==='s')return score(d,q.slice(0,-1))-5; return 0}
 function render(box,raw){var list=box.querySelector('.pf-results'),q=norm(raw);
  if(q.length<2){list.innerHTML='';list.hidden=true;return}
- var r=D.map(function(d){return[score(d,q),d]}).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,5);
+ var r=D.map(function(d){return[score(d,q),d,0]}).concat(P.map(function(d){return[score(d,q)-3,d,1]})).filter(function(x){return x[0]>0}).sort(function(a,b){return b[0]-a[0]}).slice(0,6);
  list.hidden=false;
  if(!r.length){list.innerHTML='<li class="pf-none">Not in our guides yet. <a href="mailto:lightenyourloadinfo@proton.me?subject='+encodeURIComponent('Produce finder request: '+raw.trim())+'">Ask us to look into it →</a></li>';return}
- list.innerHTML=r.map(function(x){var d=x[1],g=G[d.g];
-  var line=g.name+(d.g==='dd'&&d.r?' · #'+d.r:'')+' · '+(d.g==='tc'?d.b:g.act);
+ list.innerHTML=r.map(function(x){var d=x[1];
+  if(x[2]){return '<li><a class="pf-hit pf-page" style="--c:'+d.c+';--clt:#f3f1ec" href="'+d.u+'"><span class="pf-ico">'+DOC+'</span><span class="pf-txt"><span class="pf-name">'+d.n+'</span><span class="pf-line">'+d.l+'</span></span><span class="pf-go" aria-hidden="true">→</span></a></li>'}
+  var g=G[d.g],line=g.name+(d.g==='dd'&&d.r?' · #'+d.r:'')+' · '+(d.g==='tc'?d.b:g.act);
   return '<li><a class="pf-hit '+g.cls+'" href="'+g.url+'#'+d.s+'"><img src="'+d.i+'" alt="" width="40" height="40"><span class="pf-txt"><span class="pf-name">'+d.n+'</span><span class="pf-line">'+line+'</span></span><span class="pf-go" aria-hidden="true">→</span></a></li>'}).join('')}
 function wire(box){var inp=box.querySelector('input'),i=0;
  inp.addEventListener('input',function(){render(box,inp.value)});
