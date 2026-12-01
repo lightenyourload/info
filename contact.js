@@ -18,7 +18,7 @@
     if(((msg.match(/https?:\/\/|www\./gi))||[]).length>3){st.className='cmsg err';st.textContent='Please include no more than three links.';form.message.focus();return}
     var bot=!!form.website.value||Date.now()-T0<3000;
     var b=new URLSearchParams();
-    b.append(F.name,form.name.value.trim()||'(not given)');
+    if(form.name.value.trim())b.append(F.name,form.name.value.trim());
     b.append(F.email,email); b.append(F.topic,form.topic.value); b.append(F.message,msg);
     var btn=form.querySelector('button'); btn.disabled=true; btn.textContent='Sending…';
     (bot?Promise.resolve():fetch(ACTION,{method:'POST',mode:'no-cors',body:b})).then(function(){
