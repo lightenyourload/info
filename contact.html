@@ -88,6 +88,18 @@ body{font-family:'DM Sans',sans-serif;background:#d4e8d0;color:var(--ink);line-h
 .cemail{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px}
 .cemail code{font:500 15px 'DM Mono',monospace;background:#fff;border:1px solid #e0ddd6;border-radius:4px;padding:7px 10px;color:var(--ink)}
 .cemail button{background:#fff;border:1px solid #c9c5bd;border-radius:4px;padding:7px 12px;font:600 14px 'DM Sans',sans-serif;color:var(--accent);cursor:pointer}
+
+/* ════ PAGE BACKGROUND PHOTO (screen only). Swap the file to change it. ════ */
+@media screen {
+  body { background: rgb(28,22,16); }
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: -1;
+    background:
+      linear-gradient(rgba(28,22,16,.15), rgba(28,22,16,.15)),
+      url('bg-contact.jpg') center / cover no-repeat;
+  }
+  .page { position: relative; }
+}
 </style>
 <link rel="stylesheet" href="dots.css">
 <link rel="stylesheet" href="mobile-nav.css">
