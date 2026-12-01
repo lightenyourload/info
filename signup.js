@@ -11,6 +11,7 @@
    ENTRY_POSTCODE  postcode question (short answer, OPTIONAL). Leave '' to hide the field.
    CHIP_IN_URL     shown after sign-up; leave '' to hide */
 (function () {
+  var T0 = Date.now(); // bots submit within moments of the page loading; people take longer
   var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScwsA_Ni6pqvLFX9ePs814MkHTpt4sXL-PeXkxrmZyTN8QK7Q/formResponse';
   var ENTRY_EMAIL = 'entry.1127642381';
   var ENTRY_DD = 'entry.1832093269';
@@ -83,6 +84,7 @@
     var email = '';
     var sent = false;
     var extras = null;
+    var bot = false;
 
     function payload(withAnswers) {
       var body = new URLSearchParams();
@@ -109,7 +111,7 @@
       extras.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
       msg.textContent = 'Signing you up…';
 
-      fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body: body })
+      (bot ? Promise.resolve() : fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body: body }))
         .then(function () {
           extras.remove();
           form.classList.add('is-done');
@@ -132,7 +134,7 @@
 
     // If someone gives their email then leaves without finishing step 2, send what we have.
     function sendOnExit() {
-      if (!email || sent) return;
+      if (!email || sent || bot) return;
       sent = true;
       if (navigator.sendBeacon) navigator.sendBeacon(FORM_ACTION, payload(true));
     }
@@ -148,6 +150,7 @@
         return;
       }
       if (trap && trap.value) return;               // silently ignore bots
+      bot = Date.now() - T0 < 3000;                 // too fast to be a person: carry on, but don't record it
 
       email = value;
       form.classList.add('is-step2');

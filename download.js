@@ -12,6 +12,7 @@
    The Dirty Dozen answers in the pages' HTML must match the form's options exactly,
    or Google silently rejects the whole response. */
 (function () {
+  var T0 = Date.now(); // bots submit within moments of the page loading; people take longer
   var FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScwsA_Ni6pqvLFX9ePs814MkHTpt4sXL-PeXkxrmZyTN8QK7Q/formResponse';
   var ENTRY_EMAIL = 'entry.1127642381';
   var ENTRY_DD = 'entry.1832093269';
@@ -141,8 +142,10 @@
 
       // Fire and forget, so the download starts inside the click (browsers allow that).
       // sendBeacon survives the page being closed straight away; fetch is the fallback.
-      var sent = navigator.sendBeacon && navigator.sendBeacon(FORM_ACTION, body);
-      if (!sent) fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body: body }).catch(function () {});
+      if (Date.now() - T0 >= 3000) {
+        var sent = navigator.sendBeacon && navigator.sendBeacon(FORM_ACTION, body);
+        if (!sent) fetch(FORM_ACTION, { method: 'POST', mode: 'no-cors', body: body }).catch(function () {});
+      }
 
       remember();
       track('newsletter_signup', { location: guide, answered_dd: picked ? 'yes' : 'no', gave_postcode: pc ? 'yes' : 'no' });

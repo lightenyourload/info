@@ -1,6 +1,7 @@
 /* Contact form: posts to a Google Form (owned by lightenyourloadau@gmail.com).
    Topic values must match the Google Form's dropdown options exactly, or Google drops the whole response. */
 (function(){
+  var T0=Date.now(); // bots submit within moments of the page loading; people take longer
   var ACTION='https://docs.google.com/forms/d/e/1FAIpQLSc62L-eJz_WYo3Hjdrul6oKolV1cfQCeg6OuZTDF8OAneDuog/formResponse';
   var F={name:'entry.2005620554',email:'entry.1045781291',topic:'entry.2014341846',message:'entry.839337160'};
   var form=document.getElementById('contact-form'); if(!form) return;
@@ -11,15 +12,16 @@
     if(item) form.message.value='Could you look into: '+item+'\n\n';}
   form.addEventListener('submit',function(e){
     e.preventDefault(); st.className='cmsg'; st.textContent='';
-    if(form.website.value) return;
     var email=form.email.value.trim(), msg=form.message.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){st.className='cmsg err';st.textContent='Please add an email address so we can reply.';form.email.focus();return}
     if(!msg){st.className='cmsg err';st.textContent='Please add a message.';form.message.focus();return}
+    if(((msg.match(/https?:\/\/|www\./gi))||[]).length>3){st.className='cmsg err';st.textContent='Please include no more than three links.';form.message.focus();return}
+    var bot=!!form.website.value||Date.now()-T0<3000;
     var b=new URLSearchParams();
     b.append(F.name,form.name.value.trim()||'(not given)');
     b.append(F.email,email); b.append(F.topic,form.topic.value); b.append(F.message,msg);
     var btn=form.querySelector('button'); btn.disabled=true; btn.textContent='Sending…';
-    fetch(ACTION,{method:'POST',mode:'no-cors',body:b}).then(function(){
+    (bot?Promise.resolve():fetch(ACTION,{method:'POST',mode:'no-cors',body:b})).then(function(){
       document.getElementById('contact-form-wrap').innerHTML='<div class="cthanks" role="status"><h2>Thanks, message sent.</h2><p>We’ll reply to '+email.replace(/[<>&"]/g,'')+' as soon as we can.</p></div>';
       if(window.gtag) try{gtag('event','contact_submit',{topic:form.topic.value})}catch(_){}
     }).catch(function(){btn.disabled=false;btn.textContent='Send message';st.className='cmsg err';st.textContent='That didn’t send. Please try again, or email us directly below.'});
