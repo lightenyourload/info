@@ -18,6 +18,7 @@ var P=[
 {n:"Tread Carefully",u:"tread-carefully.html",l:"Guide · Wash, peel or buy local",c:"var(--tread,#5a3d9a)",k:"tread carefully guide list download pdf"},
 {n:"Fill Your Basket",u:"fill-your-basket.html",l:"Guide · Fewest residues detected",c:"var(--clean,#2d6a4f)",k:"fill your basket guide clean fifteen cleanest lowest residues download pdf"},
 {n:"Sources",u:"resources.html",l:"Bibliography · How we work",c:"#1a5a7a",k:"sources source bibliography references reference studies research data evidence how we work methodology"},
+{n:"Contact us",u:"contact.html",l:"Questions, corrections and requests",c:"#2d6a4f",k:"contact email message get in touch question feedback correction error media request"},
 {n:"Privacy",u:"privacy.html",l:"How we handle your data",c:"#555",k:"privacy data email unsubscribe cookies analytics"}
 ];
 var DOC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>';
@@ -32,7 +33,7 @@ function render(box,raw){var list=box.querySelector('.pf-results'),q=norm(raw),s
  list.hidden=false;
  if(!r.length){var pm=!site&&P.some(function(d){return score(d,q)>0});
   var ss='<li class="pf-none pf-site">Looking for something else? <button type="button" class="pf-site-btn" data-q="'+raw.replace(/"/g,'&quot;')+'">'+ICON+' Try our site search</button></li>';
-  var ask='<li class="pf-none">Not in our guides yet. <a href="mailto:lightenyourloadinfo@proton.me?subject='+encodeURIComponent('Produce finder request: '+raw.trim())+'">Ask us to look into it →</a></li>';
+  var ask='<li class="pf-none">Not in our guides yet. <a href="contact.html?topic=produce&item='+encodeURIComponent(raw.trim())+'">Ask us to look into it →</a></li>';
   list.innerHTML=site?ask:(pm?ss:ask+ss);return}
  list.innerHTML=r.map(function(x){var d=x[1];
   if(x[2]){return '<li><a class="pf-hit pf-page" style="--c:'+d.c+';--clt:#f3f1ec" href="'+d.u+'"><span class="pf-ico">'+DOC+'</span><span class="pf-txt"><span class="pf-name">'+d.n+'</span><span class="pf-line">'+d.l+'</span></span><span class="pf-go" aria-hidden="true">→</span></a></li>'}
