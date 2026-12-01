@@ -42,7 +42,7 @@ function render(box,raw){var list=box.querySelector('.pf-results'),q=norm(raw),s
 function wire(box){var inp=box.querySelector('input'),i=0;
  inp.addEventListener('input',function(){render(box,inp.value)});
  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=box.querySelector('.pf-hit');if(a){e.preventDefault();location.href=a.href}}});
- setInterval(function(){if(!inp.value&&document.activeElement!==inp){i=(i+1)%EX.length;inp.placeholder='Try \u201c'+EX[i]+'\u201d'}},2600)}
+ if(!box.classList.contains('pf-in-overlay'))setInterval(function(){if(!inp.value&&document.activeElement!==inp){i=(i+1)%EX.length;inp.placeholder='Try \u201c'+EX[i]+'\u201d'}},2600)}
 document.querySelectorAll('.pf').forEach(wire);
 document.addEventListener('click',function(e){var b=e.target.closest('.pf-site-btn');if(b){openF(b.getAttribute('data-q'))}});
 
@@ -50,7 +50,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('.pf-site-b
 var hero=document.getElementById('pf-home');
 var ov=document.createElement('div');ov.className='pf-overlay';ov.hidden=true;
 ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Produce finder');
-ov.innerHTML='<div class="pf-sheet"><div class="pf pf-in-overlay" role="search"><label for="pf-ov">Search our site</label><div class="pf-field">'+ICON+'<input id="pf-ov" type="search" autocomplete="off" placeholder="Try \u201cgrapes\u201d"></div><ul class="pf-results" hidden></ul></div><button class="pf-close" type="button" aria-label="Close produce finder">×</button></div>';
+ov.innerHTML='<div class="pf-sheet"><div class="pf pf-in-overlay" role="search"><label for="pf-ov">Search our site</label><div class="pf-field">'+ICON+'<input id="pf-ov" type="search" autocomplete="off"></div><ul class="pf-results" hidden></ul></div><button class="pf-close" type="button" aria-label="Close produce finder">×</button></div>';
 document.body.appendChild(ov);wire(ov.querySelector('.pf'));
 var ovIn=ov.querySelector('input'),last=null;
 function openF(q){last=document.activeElement;ov.hidden=false;document.body.classList.add('pf-locked');if(typeof q==='string'){ovIn.value=q;render(ov.querySelector('.pf'),q)}setTimeout(function(){ovIn.focus()},30)}
