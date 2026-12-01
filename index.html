@@ -983,6 +983,12 @@ footer {
 @media (max-width: 420px) {
   .method-grid { grid-template-columns: 1fr; }
 }
+
+/* Bottom bookend: the hero photo, mirrored and faded, rising up behind the data-age block */
+.method-section{position:relative;isolation:isolate;overflow:hidden}
+.method-section::before{content:'';position:absolute;inset:0;background:var(--hero-img) center 70% / cover no-repeat;transform:scaleX(-1);filter:brightness(1.15) saturate(1.05);z-index:-2}
+.method-section::after{content:'';position:absolute;left:0;right:0;top:0;height:var(--fade,96px);background:linear-gradient(180deg,var(--green-bg) 0%,rgba(212,232,208,0) 100%);z-index:-1}
+@media (max-width:767px){.method-section::after{--fade:72px}}
 </style>
 <link rel="stylesheet" href="signup.css">
 <link rel="stylesheet" href="dots.css">
