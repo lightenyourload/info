@@ -39,21 +39,22 @@ function render(box,raw){var list=box.querySelector('.pf-results'),q=norm(raw),s
   if(x[2]){return '<li><a class="pf-hit pf-page" style="--c:'+d.c+';--clt:#f3f1ec" href="'+d.u+'"><span class="pf-ico">'+DOC+'</span><span class="pf-txt"><span class="pf-name">'+d.n+'</span><span class="pf-line">'+d.l+'</span></span><span class="pf-go" aria-hidden="true">→</span></a></li>'}
   var g=G[d.g],line=g.name+(d.g==='dd'&&d.r?' · #'+d.r:'')+' · '+(d.g==='tc'?d.b:g.act);
   return '<li><a class="pf-hit '+g.cls+'" href="'+g.url+'#'+d.s+'"><img src="'+d.i+'" alt="" width="40" height="40"><span class="pf-txt"><span class="pf-name">'+d.n+'</span><span class="pf-line">'+line+'</span></span><span class="pf-go" aria-hidden="true">→</span></a></li>'}).join('')}
-function wire(box){var inp=box.querySelector('input'),i=0;
+function wire(box){var inp=box.querySelector('input'),i=0,site=box.classList.contains('pf-in-overlay');
+ if(site){inp.setAttribute('enterkeyhint','search');inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&inp.value.trim()){e.preventDefault();location.href='search.html?q='+encodeURIComponent(inp.value.trim())}});return}
  inp.addEventListener('input',function(){render(box,inp.value)});
  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=box.querySelector('.pf-hit');if(a){e.preventDefault();location.href=a.href}}});
  if(!box.classList.contains('pf-in-overlay'))setInterval(function(){if(!inp.value&&document.activeElement!==inp){i=(i+1)%EX.length;inp.placeholder='Try \u201c'+EX[i]+'\u201d'}},2600)}
 document.querySelectorAll('.pf').forEach(wire);
-document.addEventListener('click',function(e){var b=e.target.closest('.pf-site-btn');if(b){openF(b.getAttribute('data-q'))}});
+document.addEventListener('click',function(e){var b=e.target.closest('.pf-site-btn');if(b){location.href='search.html?q='+encodeURIComponent(b.getAttribute('data-q').trim())}});
 
 /* Nav magnifier + overlay */
 var hero=document.getElementById('pf-home');
 var ov=document.createElement('div');ov.className='pf-overlay';ov.hidden=true;
-ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Produce finder');
-ov.innerHTML='<div class="pf-sheet"><div class="pf pf-in-overlay" role="search"><label for="pf-ov">Search our site</label><div class="pf-field">'+ICON+'<input id="pf-ov" type="search" autocomplete="off"></div><ul class="pf-results" hidden></ul></div><button class="pf-close" type="button" aria-label="Close produce finder">×</button></div>';
+ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Search our site');
+ov.innerHTML='<div class="pf-sheet"><div class="pf pf-in-overlay" role="search"><label for="pf-ov">Search our site</label><div class="pf-field">'+ICON+'<input id="pf-ov" type="search" autocomplete="off"></div><ul class="pf-results" hidden></ul></div><button class="pf-close" type="button" aria-label="Close search">×</button></div>';
 document.body.appendChild(ov);wire(ov.querySelector('.pf'));
 var ovIn=ov.querySelector('input'),last=null;
-function openF(q){last=document.activeElement;ov.hidden=false;document.body.classList.add('pf-locked');if(typeof q==='string'){ovIn.value=q;render(ov.querySelector('.pf'),q)}setTimeout(function(){ovIn.focus()},30)}
+function openF(q){var sq=document.getElementById('ss-q');if(sq){sq.focus();sq.select();return}last=document.activeElement;ov.hidden=false;document.body.classList.add('pf-locked');if(typeof q==='string'){ovIn.value=q}setTimeout(function(){ovIn.focus()},30)}
 function closeF(){ov.hidden=true;document.body.classList.remove('pf-locked');if(last)last.focus()}
 ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.pf-close'))closeF()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.hidden)closeF()});

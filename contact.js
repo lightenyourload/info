@@ -7,7 +7,8 @@
   var form=document.getElementById('contact-form'); if(!form) return;
   var st=document.getElementById('c-status');
   var q=new URLSearchParams(location.search);
-  if(q.get('topic')==='produce'){form.topic.value='Ask us to look into a produce item';
+  var tp=q.get('topic');
+  if(tp==='produce'||tp==='general'){form.topic.value=tp==='general'?'General':'Ask us to look into a produce item';
     var item=(q.get('item')||'').slice(0,80);
     if(item) form.message.value='Could you look into: '+item+'\n\n';}
   form.addEventListener('submit',function(e){
