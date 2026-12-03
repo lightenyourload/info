@@ -60,3 +60,10 @@ body.pf-locked{overflow:hidden}
 .pf-produce-ov .pf-results{position:static}
 @media print{.pf-again{display:none}}
 @media (prefers-reduced-motion:reduce){.produce-item.pf-landed{animation:none;background:var(--pf-lt)}}
+
+/* Produce photo zoom on hover (mouse/trackpad only; phones unchanged) */
+@media (hover:hover) and (pointer:fine){
+ .produce-item .icon{position:relative;transition:transform .22s ease,box-shadow .22s ease;transform-origin:right center}
+ .produce-item .icon:hover{transform:scale(1.6);box-shadow:0 10px 28px rgba(0,0,0,.22);z-index:5}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){.produce-item .icon{transition:none}}
