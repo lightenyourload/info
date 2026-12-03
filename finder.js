@@ -84,8 +84,8 @@ if(gc&&document.querySelector('li.produce-item')){
   var id=decodeURIComponent(location.hash.slice(1)),li=id&&document.getElementById(id);
   if(!li||!li.matches('li.produce-item')){if(again.parentNode)again.remove();return}
   li.style.setProperty('--pf-c',gc[0]);li.style.setProperty('--pf-lt',gc[1]);
-  var ic=li.querySelector('.icon');
-  again.style.gridColumn=ic?getComputedStyle(ic).gridColumnStart+' / -1':'';
+  var nt=li.querySelector('.note')||li.querySelector('.name');
+  again.style.gridColumn=nt?getComputedStyle(nt).gridColumnStart+' / -1':'';
   li.appendChild(again);void li.offsetWidth;li.classList.add('pf-landed');
  }
  window.addEventListener('hashchange',land);land();
