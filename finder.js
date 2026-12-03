@@ -63,4 +63,31 @@ var nl=document.querySelector('.lyl-nav .nav-links');
 if(nl){var li=document.createElement('li');li.className='pf-nav-li';li.appendChild(mkBtn('pf-nav-btn'));nl.appendChild(li)}
 var banner=document.querySelector('.page-header')||document.querySelector('.hero');
 if(banner&&!hero){banner.appendChild(mkBtn('pf-mbtn'));banner.classList.add('has-pf-mbtn')}
+
+/* Landed from the finder on a guide: highlight the item and offer "Find another" */
+var GLOW={'dirty-dozen.html':['var(--dirty,#b5341a)','var(--dirty-lt,#fdf1ee)'],'tread-carefully.html':['var(--tread,#5a3d9a)','var(--tread-lt,#f5f2fd)'],'fill-your-basket.html':['var(--clean,#2d6a4f)','var(--clean-lt,#eef7f2)']};
+var here=location.pathname.split('/').pop()||'index.html',gc=GLOW[here];
+if(gc&&document.querySelector('li.produce-item')){
+ var pov=document.createElement('div');pov.className='pf-overlay';pov.hidden=true;
+ pov.setAttribute('role','dialog');pov.setAttribute('aria-modal','true');pov.setAttribute('aria-label','Produce Finder');
+ pov.innerHTML='<div class="pf-sheet"><div class="pf pf-produce-ov" role="search"><label for="pf-again">Produce Finder: What’s in your shop today?</label><div class="pf-field">'+ICON+'<input id="pf-again" type="search" autocomplete="off" placeholder="Try “grapes”"></div><ul class="pf-results" hidden></ul></div><button class="pf-close" type="button" aria-label="Close Produce Finder">×</button></div>';
+ document.body.appendChild(pov);var pbox=pov.querySelector('.pf'),pin=pov.querySelector('input'),plast=null;wire(pbox);
+ function openP(){plast=document.activeElement;pin.value='';render(pbox,'');pov.hidden=false;document.body.classList.add('pf-locked');setTimeout(function(){pin.focus()},30)}
+ function closeP(back){pov.hidden=true;document.body.classList.remove('pf-locked');if(back&&plast)plast.focus()}
+ pov.addEventListener('click',function(e){if(e.target===pov||e.target.closest('.pf-close'))closeP(true);else if(e.target.closest('.pf-hit'))closeP(false)});
+ pin.addEventListener('keydown',function(e){if(e.key==='Enter')closeP(false)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pov.hidden)closeP(true)});
+ var again=document.createElement('button');again.type='button';again.className='pf-again';again.innerHTML=ICON+'<span>Find another</span>';
+ again.addEventListener('click',openP);
+ function land(){
+  var old=document.querySelector('.pf-landed');if(old)old.classList.remove('pf-landed');
+  var id=decodeURIComponent(location.hash.slice(1)),li=id&&document.getElementById(id);
+  if(!li||!li.matches('li.produce-item')){if(again.parentNode)again.remove();return}
+  li.style.setProperty('--pf-c',gc[0]);li.style.setProperty('--pf-lt',gc[1]);
+  var ic=li.querySelector('.icon');
+  again.style.gridColumn=ic?getComputedStyle(ic).gridColumnStart+' / -1':'';
+  li.appendChild(again);void li.offsetWidth;li.classList.add('pf-landed');
+ }
+ window.addEventListener('hashchange',land);land();
+}
 })();

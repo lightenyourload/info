@@ -52,3 +52,14 @@ body.pf-locked{overflow:hidden}
 .pf-site-btn svg{width:15px;height:15px}
 .pf-site-btn:hover{background:var(--clean-lt,#eef7f2)}
 .pf-none+.pf-site{border-top:1px solid #ebe8e1}
+
+/* Landed item on a guide + "Find another" */
+.produce-item.pf-landed{animation:pf-glow 2.4s ease-out;border-radius:6px}
+@keyframes pf-glow{0%,35%{background:var(--pf-lt);box-shadow:inset 4px 0 0 var(--pf-c)}100%{background:transparent;box-shadow:inset 4px 0 0 transparent}}
+.pf-again{grid-row:auto;justify-self:start;align-self:start;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:6px 11px;border:1px solid var(--pf-c);border-radius:999px;background:#fff;color:var(--pf-c);font:600 13px/1 'DM Sans',system-ui,sans-serif;cursor:pointer}
+.pf-again svg{width:14px;height:14px}
+.pf-again:hover,.pf-again:focus-visible{background:var(--pf-lt)}
+.pf-produce-ov{max-width:none;margin:0}
+.pf-produce-ov .pf-results{position:static}
+@media print{.pf-again{display:none}}
+@media (prefers-reduced-motion:reduce){.produce-item.pf-landed{animation:none;background:var(--pf-lt)}}
